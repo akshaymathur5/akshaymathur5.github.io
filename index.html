@@ -3,300 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akshay Mathur, Ph.D.</title>
-    <style>
-        :root {
-            --blue: #1a3a6b;
-            --blue-dark: #0f2548;
-            --blue-light: #2a5298;
-            --red: #c41e3a;
-            --red-dark: #9a1830;
-            --white: #ffffff;
-            --off-white: #f0f4f8;
-            --text: #2c3e50;
-            --light-text: #5a6a7a;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); line-height: 1.7; }
-
-        /* ===================== NAV ===================== */
-        nav {
-            position: fixed; top: 0; width: 100%; background: var(--blue-dark);
-            padding: 0.8rem 2rem; z-index: 1000; display: flex;
-            justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-        nav .logo { color: var(--white); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
-        nav .nav-links { list-style: none; display: flex; gap: 1.5rem; }
-        nav .nav-links a {
-            color: #ccd6e0; text-decoration: none; font-size: 0.95rem;
-            position: relative; padding-bottom: 4px;
-            transition: color 0.3s ease;
-        }
-        /* Slow Underline Reveal */
-        nav .nav-links a::after {
-            content: '';
-            position: absolute; bottom: 0; left: 0;
-            width: 0; height: 2px;
-            background: var(--red);
-            transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        nav .nav-links a:hover { color: var(--white); }
-        nav .nav-links a:hover::after { width: 100%; }
-
-        /* ===================== HERO ===================== */
-        .hero {
-            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-light) 100%);
-            color: var(--white); padding: 8rem 2rem 4rem; text-align: center;
-        }
-        .hero-content { max-width: 960px; margin: auto; display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
-
-        /* Rectangular Headshot */
-        .headshot {
-            width: 190px; height: 240px; border-radius: 10px; border: 4px solid var(--white);
-            background: #c0cfe0; display: flex; align-items: center; justify-content: center;
-            font-size: 0.85rem; color: var(--blue-dark); overflow: hidden; flex-shrink: 0;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-        }
-        .headshot span { text-align: center; padding: 0.5rem; font-weight: 600; }
-
-        .hero-text { text-align: left; }
-        .hero-text h1 { font-size: 2.6rem; margin-bottom: 0.3rem; }
-        .hero-text .subtitle { font-size: 1.15rem; color: #d0daea; margin-bottom: 0.3rem; }
-        .hero-text .affiliation { font-size: 1rem; color: #a0b4cc; margin-bottom: 1.2rem; }
-
-        /* ===================== BUTTONS ===================== */
-        .hero .links a {
-            color: var(--white); background: var(--red); padding: 0.5rem 1.2rem;
-            border-radius: 5px; text-decoration: none; margin: 0 0.4rem;
-            font-size: 0.9rem; display: inline-block; margin-bottom: 0.4rem;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.3s ease;
-            will-change: transform;
-        }
-        .hero .links a:hover {
-            background: var(--red-dark);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.35);
-        }
-        /* Button Press State */
-        .hero .links a:active {
-            transform: translateY(1px) scale(0.97);
-            box-shadow: 0 1px 4px rgba(196, 30, 58, 0.2);
-            transition: transform 0.06s ease, box-shadow 0.06s ease;
-        }
-        .hero .links a.outline {
-            background: transparent; border: 1.5px solid var(--white);
-        }
-        .hero .links a.outline:hover {
-            background: rgba(255,255,255,0.12);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(255,255,255,0.15);
-        }
-        .hero .links a.outline:active {
-            transform: translateY(1px) scale(0.97);
-            box-shadow: 0 1px 4px rgba(255,255,255,0.08);
-        }
-
-        /* ===================== SECTIONS ===================== */
-        section { padding: 4rem 2rem; max-width: 960px; margin: auto; }
-        .bg-alt { background: var(--off-white); max-width: 100%; }
-        .bg-alt .container { max-width: 960px; margin: auto; }
-        .section-title {
-            font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--blue);
-            border-bottom: 3px solid var(--red); display: inline-block; padding-bottom: 0.3rem;
-        }
-
-        /* ===================== SCROLL REVEAL ===================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: opacity, transform;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* Stagger children */
-        .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
-        .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.08s; }
-        .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
-        .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.24s; }
-        .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.32s; }
-        .reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.40s; }
-        .reveal-stagger > .reveal:nth-child(7) { transition-delay: 0.48s; }
-        .reveal-stagger > .reveal:nth-child(8) { transition-delay: 0.56s; }
-        .reveal-stagger > .reveal:nth-child(9) { transition-delay: 0.64s; }
-        .reveal-stagger > .reveal:nth-child(10) { transition-delay: 0.72s; }
-
-        /* ===================== ABOUT ===================== */
-        .about-content { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
-        .about-text { flex: 1; min-width: 280px; }
-        .about-text p { margin-bottom: 1rem; }
-        .sidebar-box {
-            flex: 0 0 280px; background: var(--white); border-radius: 8px; padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 3px solid var(--red);
-        }
-        .sidebar-box h3 { margin-bottom: 0.8rem; color: var(--blue); }
-        .sidebar-box ul { list-style: none; }
-        .sidebar-box li {
-            padding: 0.4rem 0; padding-left: 1.6rem; position: relative;
-            font-size: 0.95rem;
-        }
-        /* Signal Pulse — Research Interest Indicators */
-        .sidebar-box li::before {
-            content: '';
-            position: absolute; left: 0; top: 50%;
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--red);
-            transform: translateY(-50%);
-            animation: signalPulse 2.8s ease-in-out infinite;
-        }
-        .sidebar-box li:nth-child(2)::before { animation-delay: 0.4s; }
-        .sidebar-box li:nth-child(3)::before { animation-delay: 0.8s; }
-        .sidebar-box li:nth-child(4)::before { animation-delay: 1.2s; }
-        .sidebar-box li:nth-child(5)::before { animation-delay: 1.6s; }
-        .sidebar-box li:nth-child(6)::before { animation-delay: 2.0s; }
-        .sidebar-box li:nth-child(7)::before { animation-delay: 2.4s; }
-
-        @keyframes signalPulse {
-            0%, 100% {
-                opacity: 0.4;
-                box-shadow: 0 0 0 0 rgba(196, 30, 58, 0);
-            }
-            50% {
-                opacity: 1;
-                box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.18);
-            }
-        }
-
-        /* ===================== RESEARCH CARDS ===================== */
-        .research-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
-        .research-card {
-            background: var(--white); border-radius: 8px; padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-top: 3px solid var(--blue);
-            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
-        }
-        .research-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(26, 58, 107, 0.12);
-        }
-        .research-card h3 { color: var(--blue-dark); margin-bottom: 0.5rem; font-size: 1.05rem; }
-        .research-card p { font-size: 0.93rem; color: var(--light-text); }
-
-        /* ===================== EXPERIENCE CARDS ===================== */
-        .card {
-            background: var(--white); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid var(--blue);
-            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(26, 58, 107, 0.12);
-        }
-        .card h3 { color: var(--blue-dark); margin-bottom: 0.3rem; }
-        .card .meta { color: var(--light-text); font-size: 0.9rem; margin-bottom: 0.6rem; }
-        .card ul { margin-left: 1.2rem; }
-        .card li { margin-bottom: 0.3rem; }
-
-        /* ===================== PUBLICATIONS ===================== */
-        .pub-list { counter-reset: pub; }
-        .pub-item {
-            padding: 0.8rem 0; border-bottom: 1px solid #dce4ec;
-            padding-left: 2.5rem; position: relative; font-size: 0.95rem;
-        }
-        .pub-item::before {
-            counter-increment: pub; content: "[" counter(pub) "]";
-            position: absolute; left: 0; font-weight: 700; color: var(--red);
-        }
-        .pub-item:last-child { border-bottom: none; }
-
-        /* ===================== TEACHING ===================== */
-        .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-        .course {
-            background: var(--white); padding: 1rem 1.2rem; border-radius: 6px;
-            box-shadow: 0 1px 6px rgba(0,0,0,0.05); font-size: 0.95rem;
-            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
-        }
-        .course:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(26, 58, 107, 0.1);
-        }
-        .course strong { color: var(--blue); }
-
-        /* ===================== AWARDS ===================== */
-        .award-item { display: flex; gap: 1rem; margin-bottom: 0.8rem; align-items: baseline; }
-        .award-year { font-weight: 700; color: var(--red); min-width: 50px; }
-
-        /* ===================== GALLERY ===================== */
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem;
-        }
-        .gallery-item {
-            background: var(--white); border-radius: 8px; overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
-        }
-        .gallery-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        }
-        .gallery-placeholder {
-            width: 100%; height: 180px; background: #d8e2ee;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--blue); font-size: 0.85rem; font-weight: 600;
-        }
-        .gallery-caption { padding: 0.7rem 1rem; font-size: 0.9rem; color: var(--text); }
-
-        /* ===================== CONTACT ===================== */
-        .contact-section { text-align: center; background: var(--blue-dark); color: var(--white); padding: 4rem 2rem; max-width: 100%; }
-        .contact-section .section-title { color: var(--white); border-color: var(--red); }
-        .contact-section p { color: #b0c4de; }
-        .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1rem; }
-        .contact-links a {
-            color: #ccd6e0; text-decoration: none; font-size: 1rem;
-            padding: 0.4rem 0.8rem; border-radius: 4px;
-            transition: color 0.3s ease, transform 0.15s ease, background 0.3s ease;
-        }
-        .contact-links a:hover {
-            color: var(--white);
-            background: rgba(255,255,255,0.08);
-            transform: translateY(-1px);
-        }
-        .contact-links a:active {
-            transform: translateY(1px) scale(0.97);
-            transition: transform 0.06s ease;
-        }
-
-        /* ===================== FOOTER ===================== */
-        footer {
-            text-align: center; padding: 1.5rem 2rem;
-            background: var(--blue-dark); color: #8899aa; font-size: 0.85rem;
-            border-top: 3px solid var(--red);
-        }
-        footer a { color: var(--red); text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
-
-        /* ===================== RESPONSIVE ===================== */
-        @media (max-width: 700px) {
-            .hero-content { flex-direction: column; text-align: center; }
-            .hero-text { text-align: center; }
-            .hero-text h1 { font-size: 2rem; }
-            nav .nav-links { gap: 0.7rem; }
-            nav .nav-links a { font-size: 0.8rem; }
-            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-        }
-    </style>
+    <title>Dr. Akshay Mathur| Fairfield University</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -319,17 +27,18 @@
 <div class="hero">
     <div class="hero-content">
         <div class="headshot">
-            <img src="Edit_20230906_FacStaffPortraits-6785.jpg" alt="Dr. Mathur" style="width:100%;height:100%;object-fit:cover;"> 
+            <img src="images/headshot.jpg" alt="Dr. Mathur" style="width:100%;height:100%;object-fit:cover;"> 
             <!--<span>Your Photo<br>Here</span>-->
         </div>
         <div class="hero-text">
             <h1>Akshay Mathur, Ph.D.</h1>
-            <p class="subtitle">Assistant Professor (Tenure Track)</p>
+            <p class="subtitle">Assistant Professor, Computer Science (Tenure Track)</p>
             <p class="affiliation">School of Engineering &amp; Computing · Fairfield University</p>
             <div class="links">
-                <a href="https://scholar.google.com/citations?user=scGgorUAAAAJ&hl=en" target="_blank">Google Scholar</a>
-                <a href="https://www.linkedin.com/in/akshaymathurphd/" target="_blank" class="outline">LinkedIn</a>
-                <a href="mailto:amathur@fairfield.edu" class="outline">Email</a>
+                <a href="https://scholar.google.com/citations?user=scGgorUAAAAJ&hl=en" target="_blank">📚 Google Scholar</a>
+                <a href="https://www.linkedin.com/in/akshaymathurphd/" target="_blank" class="outline">🔗 LinkedIn</a>
+                <a href="mailto:amathur@fairfield.edu" class="outline">✉ Email</a>
+                <a href="https://www.fairfield.edu/faculty-and-staff/profile/?username=amathur" target="_blank" class="outline">Faculty Profile</a>
             </div>
         </div>
     </div>
@@ -514,43 +223,40 @@
 </section>
 
 <!-- PHOTO GALLERY -->
-<section id="gallery">
-    <h2 class="section-title reveal">Gallery</h2>
-    <p class="reveal" style="margin-bottom:1.5rem; color:var(--light-text);">Highlights from conferences, teaching, research, and campus life.</p>
-    <div class="gallery-grid reveal-stagger">
-        <div class="gallery-item reveal">
-            <div class="gallery-placeholder"><img src="Photos/1760323952573.jpg" alt="Summer Research" style="width:100%;height:180px;object-fit:cover;"></div>
-            <div class="gallery-caption">Summer Research</div>
-        </div>
-        <div class="gallery-item reveal">
-            <div class="gallery-placeholder"><img src="Photos/1777304121605.jpg" alt="Summer Research" style="width:100%;height:180px;object-fit:cover;"></div>
-            <div class="gallery-caption">Summer Research</div>
-        </div>
-        <div class="gallery-item reveal">
-            <div class="gallery-placeholder"><img src="Photos/1777304123550.jpg" alt="Summer Research" style="width:100%;height:180px;object-fit:cover;"></div>
-            <div class="gallery-caption">Summer Research</div>
-        </div>
-        <div class="gallery-item reveal">
-            <div class="gallery-placeholder"><img src="Photos/1767229220278.jpg" alt="Summer Research" style="width:100%;height:180px;object-fit:cover;"></div>
-            <div class="gallery-caption">Student Teams</div>
-        </div>
-        <!-- <div class="gallery-item reveal">
-            <div class="gallery-placeholder">📷 Photo 5</div>
-            <div class="gallery-caption">Awards Ceremony</div>
-        </div>
-        <div class="gallery-item reveal">
-            <div class="gallery-placeholder">📷 Photo 6</div>
-            <div class="gallery-caption">Teaching</div>
-        </div> -->
+<!-- PHOTO CAROUSEL — Auto-populated from images/gallery/ -->
+<section id="gallery" class="carousel-section">
+    <div style="max-width:960px; margin:auto;">
+        <h2 class="section-title reveal">Gallery</h2>
+        <p class="reveal" style="margin-bottom:1.5rem; color:var(--light-text);">Highlights from conferences, teaching, research, and campus life.</p>
     </div>
+    <div class="carousel-container reveal">
+        <button class="carousel-arrow prev" aria-label="Previous slide" onclick="moveSlide(-1)">&#10094;</button>
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Slides are auto-generated by main.js from images/gallery/ -->
+                <div class="carousel-slide carousel-empty">
+                    <div class="slide-image">
+                        <div>
+                            <p style="font-size:1.2rem; margin-bottom:0.5rem;">📷</p>
+                            <p>Add photos to <code>images/gallery/</code></p>
+                            <p style="font-size:0.8rem; margin-top:0.3rem; opacity:0.6;">They'll appear here automatically</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-arrow next" aria-label="Next slide" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <div class="carousel-counter" id="carouselCounter"></div>
 </section>
-
+    
 <!-- CONTACT -->
 <section id="contact" class="contact-section">
     <h2 class="section-title reveal">Contact</h2>
     <p class="reveal">Interested in collaboration, research opportunities, or student advising?</p>
     <div class="contact-links reveal">
-        <a href="mailto:amathur@fairfield.edu">📧 amathur@fairfield.edu</a>
+        <a href="mailto:amathur@fairfield.edu">📧 amathurATfairfieldDOTedu</a>
         <a href="https://www.linkedin.com/in/akshaymathurphd/" target="_blank">🔗 LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=scGgorUAAAAJ&hl=en" target="_blank">📚 Google Scholar</a>
     </div>
@@ -562,25 +268,7 @@
 </footer>
 
 <!-- ===================== SCROLL REVEAL JS ===================== -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const reveals = document.querySelectorAll('.reveal');
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target); // animate once only
-                }
-            });
-        }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        reveals.forEach(el => observer.observe(el));
-    });
-</script>
+<script src="js/main.js"></script>
 
 </body>
 </html>
