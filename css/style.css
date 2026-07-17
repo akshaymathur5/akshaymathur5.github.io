@@ -374,3 +374,106 @@ footer a:hover { text-decoration: underline; }
     .carousel-arrow.prev { left: 8px; }
     .carousel-arrow.next { right: 8px; }
 }
+
+/* ===== BURGER MENU ===== */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    flex-direction: column;
+    gap: 5px;
+}
+.burger-line {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: var(--white);
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+/* Animate burger → X */
+.burger.active .burger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.burger.active .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.burger.active .burger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== RESPONSIVE — REPLACE your existing media query ===== */
+@media (max-width: 768px) {
+    /* Show burger button */
+    .burger {
+        display: flex;
+    }
+
+    /* Mobile nav dropdown */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 260px;
+        height: 100vh;
+        background: var(--blue-dark);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem;
+        gap: 0;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        will-change: transform;
+        z-index: 999;
+    }
+
+    .nav-links.open {
+        transform: translateX(0);
+    }
+
+    .nav-links li {
+        list-style: none;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.8rem 0;
+        font-size: 1.05rem !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Overlay behind menu */
+    .nav-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+    }
+    .nav-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Other mobile adjustments */
+    .hero-content { flex-direction: column; text-align: center; }
+    .hero-text { text-align: center; }
+    .hero-text h1 { font-size: 2rem; }
+    .carousel-slide .slide-image { height: 260px; }
+    .carousel-arrow { width: 40px; height: 40px; font-size: 1.1rem; }
+    .carousel-arrow.prev { left: 8px; }
+    .carousel-arrow.next { right: 8px; }
+}
