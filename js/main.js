@@ -3,7 +3,44 @@
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+    // ---- 0. BURGER MENU ----
+    const burger = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
 
+    // Create overlay element
+    const overlay = document.createElement('div');
+    overlay.classList.add('nav-overlay');
+    document.body.appendChild(overlay);
+
+    function toggleMenu() {
+        const isOpen = navLinks.classList.toggle('open');
+        burger.classList.toggle('active');
+        burger.setAttribute('aria-expanded', isOpen);
+        overlay.classList.toggle('active');
+        // Prevent body scroll when menu is open
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+        navLinks.classList.remove('open');
+        burger.classList.remove('active');
+        burger.setAttribute('aria-expanded', 'false');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    burger.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    // Close menu when a nav link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+    });
     // ---- 1. SCROLL REVEAL ----
     const reveals = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
